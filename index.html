@@ -13,7 +13,6 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   
-  /* SCANNER */
   #page1 { position: fixed; inset: 0; width: 100%; height: 100%; color: var(--text-main); font-family: 'Rajdhani', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; background-color: var(--bg-dark); background-image: linear-gradient(rgba(245,158,11,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.04) 1px, transparent 1px), radial-gradient(circle at 50% 50%, #111 0%, var(--bg-dark) 70%); background-size: 30px 30px, 30px 30px, 100% 100%; padding: 30px 20px; z-index: 20; transition: opacity 0.45s ease, transform 0.45s var(--smooth), visibility 0.45s; }
   #page1.hide-page { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
   .top-bar { width: 100%; display: flex; justify-content: space-between; z-index: 10; }
@@ -60,7 +59,6 @@
   @keyframes rotate { 100% { transform: rotate(360deg); } }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
 
-  /* LOGIN */
   #page2 { position: fixed; inset: 0; width: 100%; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg,#1a1205,#3d2b0a,#2a1d06); padding: 24px; overflow: hidden; font-family: 'Segoe UI',sans-serif; z-index: 10; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
   #page2.show-page { opacity: 1; visibility: visible; }
   #page2 .wrap { display:flex; flex-direction:column; align-items:center; width:100%; max-width:400px; transition: transform 0.32s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
@@ -81,7 +79,6 @@
   #page2 .btn-wa { display:block; text-align:center; margin-top:16px; padding:13px; border-radius:14px; font-size:15px; font-weight:600; text-decoration:none; color:#fff; background: linear-gradient(135deg,#25D366,#128C7E); box-shadow:0 6px 20px rgba(37,211,102,.4); transition:.3s; position:relative; z-index:1; }
   #page2 .btn-wa:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,211,102,.6); }
 
-  /* TOAST & VIDEO */
   .toast { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(.6); padding:16px 28px; border-radius:50px; background: rgba(255,60,60,.25); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border:1px solid rgba(255,120,120,.6); box-shadow: 0 8px 40px rgba(255,0,0,.4), inset 0 1px 1px rgba(255,255,255,.4); color:#fff; font-size:16px; font-weight:600; text-align:center; letter-spacing:.5px; white-space: nowrap; z-index:9999; opacity:0; pointer-events:none; transition: opacity .25s ease, transform .25s cubic-bezier(.34,1.56,.64,1); }
   .toast.show { opacity:1; transform:translate(-50%,-50%) scale(1); animation: shake .4s ease; }
   @keyframes shake { 0%,100% { transform:translate(-50%,-50%) scale(1) rotate(0deg); } 20% { transform:translate(-52%,-50%) scale(1.05) rotate(-2deg); } 40% { transform:translate(-48%,-50%) scale(1.05) rotate(2deg); } 60% { transform:translate(-52%,-50%) scale(1.02) rotate(-1deg); } 80% { transform:translate(-48%,-50%) scale(1.02) rotate(1deg); } }
@@ -89,7 +86,6 @@
   .success-video.show { display:flex; opacity:1; }
   .success-video video { width:100%; height:100%; object-fit:contain; background:#000; }
 
-  /* DASHBOARD */
   #dashboard { position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column; background: linear-gradient(135deg,#1a1205,#3d2b0a,#2a1d06); font-family:'Segoe UI',sans-serif; color:#fff6dc; z-index:30; opacity:0; visibility:hidden; transform: scale(0.98); transition: opacity .6s ease, visibility .6s, transform .6s cubic-bezier(0.22,1,0.36,1); overflow:hidden; }
   #dashboard.show-page { opacity:1; visibility:visible; transform:scale(1); }
   #dashboard::before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 15% 10%, rgba(255,235,160,.14), transparent 40%), radial-gradient(circle at 85% 90%, rgba(255,180,40,.14), transparent 45%); pointer-events:none; z-index:0; }
@@ -206,7 +202,7 @@
     <div class="dash-top">
       <div class="dash-brand">
         <div class="logo">S</div>
-        <div class="brand-text"><b>STROM AI</b><span>FREE API MODE</span></div>
+        <div class="brand-text"><b>STROM AI</b><span>GEMINI ENGINE</span></div>
       </div>
       <button class="dash-logout" id="logoutBtn">Logout</button>
     </div>
@@ -271,7 +267,18 @@
   </div>
 
 <script>
-  /* ===== SCANNER LOGIC ===== */
+  /* =========================================
+     CONFIGURATION
+     ========================================= */
+  // MASUKIN API KEY GEMINI (AIzaSy...) DARI GOOGLE AI STUDIO DI SINI:
+  const GEMINI_API_KEY = "AIzaSy_GANTI_DENGAN_KEY_ASLI_LU";
+  
+  // Endpoint API Publik buat ngebantu tools (tanpa key)
+  const API_PUBLIC = "https://api.alisttapi.my.id";
+
+  /* =========================================
+     SCANNER LOGIC
+     ========================================= */
   const page1 = document.getElementById('page1');
   const page2 = document.getElementById('page2');
   const dashboard = document.getElementById('dashboard');
@@ -302,7 +309,9 @@
   const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
   [scanner, instruction].forEach(el => { if (hasTouch) { el.addEventListener('touchstart', onHoldStart, { passive: true }); el.addEventListener('touchend', onHoldEnd, { passive: true }); el.addEventListener('touchcancel', onHoldEnd, { passive: true }); } else { el.addEventListener('mousedown', onHoldStart); el.addEventListener('mouseup', onHoldEnd); el.addEventListener('mouseleave', onHoldEnd); } });
 
-  /* ===== ANTI KEYBOARD ===== */
+  /* =========================================
+     ANTI KEYBOARD
+     ========================================= */
   const page2Wrap = document.getElementById('page2Wrap');
   const loginInputs = document.querySelectorAll('#loginForm input');
   const baseHeight = window.innerHeight;
@@ -311,7 +320,9 @@
   loginInputs.forEach(inp => { inp.addEventListener('focus', () => { liftForKeyboard(); setTimeout(liftForKeyboard, 250); }); inp.addEventListener('blur', resetKeyboardLift); });
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', () => { const diff = baseHeight - window.visualViewport.height; const active = document.activeElement; if (diff > 100 || (active && active.tagName === 'INPUT')) liftForKeyboard(); else page2Wrap.style.transform = 'translateY(0px)'; }); }
 
-  /* ===== LOGIN & VIDEO TRANSITION ===== */
+  /* =========================================
+     LOGIN & VIDEO TRANSITION
+     ========================================= */
   const USER = "DoyzXYT"; const PASS = "0909213.";
   const toast = document.getElementById("toast"); const successVideo = document.getElementById("successVideo"); const succVid = document.getElementById("succVid");
   let videoHandled = false;
@@ -329,7 +340,9 @@
     } else { toast.classList.remove("show"); void toast.offsetWidth; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1000); }
   });
 
-  /* ===== NAVIGATION ===== */
+  /* =========================================
+     NAVIGATION
+     ========================================= */
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -346,29 +359,33 @@
     const pre = document.createElement('pre'); pre.textContent = JSON.stringify(data, null, 2); pre.style.fontSize = '11px'; pre.style.marginTop = '10px'; pre.style.background = 'rgba(0,0,0,0.5)'; pre.style.padding = '8px'; pre.style.borderRadius = '6px'; el.appendChild(pre);
   }
 
-  /* ===== TOOLS LOGIC (PUBLIC API) ===== */
+  /* =========================================
+     TOOLS LOGIC (PUBLIC API)
+     ========================================= */
   window.runDownloader = async function() {
     const type = document.getElementById('dl-type').value; const url = document.getElementById('dl-url').value.trim(); const resBox = document.getElementById('dl-result');
     if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL dulu!</span>'; resBox.textContent = 'Memproses...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = 'https://api.alisttapi.my.id/download/tiktok?url=' + encodeURIComponent(url);
-    else if (type === 'instagram') endpoint = 'https://api.alisttapi.my.id/download/instagram?url=' + encodeURIComponent(url);
-    else if (type === 'youtube') endpoint = 'https://api.alisttapi.my.id/download/ytmp4?url=' + encodeURIComponent(url);
-    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal memproses (API Publik down). Coba lagi nanti.</span>`; }
+    if (type === 'tiktok') endpoint = API_PUBLIC + '/download/tiktok?url=' + encodeURIComponent(url);
+    else if (type === 'instagram') endpoint = API_PUBLIC + '/download/instagram?url=' + encodeURIComponent(url);
+    else if (type === 'youtube') endpoint = API_PUBLIC + '/download/ytmp4?url=' + encodeURIComponent(url);
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal memproses (API Publik down).</span>`; }
   };
 
   window.runStalker = async function() {
     const type = document.getElementById('stalk-type').value; const user = document.getElementById('stalk-user').value.trim(); const resBox = document.getElementById('stalk-result');
     if (!user) return resBox.innerHTML = '<span class="error-text">Masukkan Username!</span>'; resBox.textContent = 'Mencari data...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = 'https://api.alisttapi.my.id/stalker/tiktok?username=' + encodeURIComponent(user);
-    else if (type === 'instagram') endpoint = 'https://api.alisttapi.my.id/stalker/instagram?username=' + encodeURIComponent(user);
-    else if (type === 'roblox') endpoint = 'https://api.alisttapi.my.id/stalker/roblox?username=' + encodeURIComponent(user);
-    else if (type === 'github') endpoint = 'https://api.alisttapi.my.id/stalker/github?username=' + encodeURIComponent(user);
+    if (type === 'tiktok') endpoint = API_PUBLIC + '/stalker/tiktok?username=' + encodeURIComponent(user);
+    else if (type === 'instagram') endpoint = API_PUBLIC + '/stalker/instagram?username=' + encodeURIComponent(user);
+    else if (type === 'roblox') endpoint = API_PUBLIC + '/stalker/roblox?username=' + encodeURIComponent(user);
+    else if (type === 'github') endpoint = API_PUBLIC + '/stalker/github?username=' + encodeURIComponent(user);
     try { const res = await fetch(endpoint); const data = await res.json(); renderResult('stalk-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal mencari data (API Publik down).</span>`; }
   };
 
-  /* ===== AI CHAT (PUBLIC API - NO KEY) ===== */
+  /* =========================================
+     AI CHAT (GEMINI API)
+     ========================================= */
   const chatMessages = document.getElementById('chatMessages');
   const chatEmpty = document.getElementById('chatEmpty');
   const chatInput = document.getElementById('chatInput');
@@ -392,20 +409,28 @@
     addMessage('user', text); chatInput.value = ''; chatInput.style.height = 'auto'; showTyping();
     
     try {
-      // Pollinations AI (Gratis, tanpa API Key)
-      const url = `https://text.pollinations.ai/${encodeURIComponent(text)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Server AI sibuk.');
-      const reply = await res.text();
+      // Nembak API Gemini (butuh key AIzaSy yang valid)
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
+      });
+      
+      if (!res.ok) throw new Error('API Key salah atau Expired.');
+      const data = await res.json();
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respon.';
       
       hideTyping(); addMessage('ai', reply);
     } catch (err) {
       hideTyping(); 
-      addMessage('ai', '⚠️ AI gagal merespon (Kuota publik habis). Coba lagi nanti.');
+      addMessage('ai', '⚠️ Gagal: ' + err.message + '\n\nPastikan lu udah masukin API Key AIzaSy... dari Google AI Studio di baris paling atas script.');
     } finally { isWaiting = false; sendBtn.disabled = chatInput.value.trim().length === 0; }
   }
 
-  /* ===== LOGOUT ===== */
+  /* =========================================
+     LOGOUT
+     ========================================= */
   document.getElementById('logoutBtn').addEventListener('click', function(){
     dashboard.classList.remove('show-page');
     setTimeout(() => {
