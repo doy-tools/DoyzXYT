@@ -339,8 +339,10 @@
 <script>
   /* ===== STATE & CONFIG ===== */
   // GANTI INI KALAU NEXA MINTA API KEY
-  const NEXA_KEY = "ISI_API_KEY_KALO_ADA"; 
-  const BASE_API = "https://api.nexadev.my.id";
+  const API_KEY = "KEY_LO_DARI_NEXA"; // <-- Harus lo dapetin dari mereka
+const res = await fetch('https://api.nexadev.my.id/ai/chatgpt?text=Hello+AI&key=' + API_KEY);
+const data = await res.json();
+console.log(data.result);
 
   const page1 = document.getElementById('page1');
   const page2 = document.getElementById('page2');
