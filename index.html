@@ -206,7 +206,7 @@
     <div class="dash-top">
       <div class="dash-brand">
         <div class="logo">S</div>
-        <div class="brand-text"><b>STROM AI</b><span>POWERED BY NEXA</span></div>
+        <div class="brand-text"><b>STROM AI</b><span>FREE API MODE</span></div>
       </div>
       <button class="dash-logout" id="logoutBtn">Logout</button>
     </div>
@@ -215,8 +215,6 @@
       <button class="nav-btn active" data-target="ai">🤖 AI Chat</button>
       <button class="nav-btn" data-target="download">📥 Downloader</button>
       <button class="nav-btn" data-target="stalker">🕵️ Stalker</button>
-      <button class="nav-btn" data-target="image">🖼️ Image Tools</button>
-      <button class="nav-btn" data-target="screenshot">📸 Screenshot</button>
     </div>
 
     <div class="dash-content">
@@ -269,48 +267,10 @@
         </div>
         <div class="result-box" id="stalk-result">Hasil akan muncul di sini...</div>
       </div>
-
-      <!-- IMAGE TOOLS -->
-      <div class="panel-view" id="panel-image">
-        <div class="panel-desc">Hapus background atau naikkan resolusi gambar.</div>
-        <div class="tool-form">
-          <select id="img-type">
-            <option value="removebg">Hapus Background (RemoveBG)</option>
-            <option value="upscale">HD Upscale (Upscale)</option>
-            <option value="toqr">Jadikan QR Code (toqr)</option>
-          </select>
-          <input type="url" id="img-url" placeholder="Paste link gambar (URL)...">
-          <button onclick="runImage()">Proses Gambar</button>
-        </div>
-        <div class="result-box" id="img-result">Hasil akan muncul di sini...</div>
-      </div>
-
-      <!-- SCREENSHOT -->
-      <div class="panel-view" id="panel-screenshot">
-        <div class="panel-desc">Ambil screenshot halaman web.</div>
-        <div class="tool-form">
-          <select id="ss-type">
-            <option value="ss-phone">Mobile (Phone)</option>
-            <option value="ss-tablet">Tablet</option>
-            <option value="ss-desktop">Desktop</option>
-          </select>
-          <input type="url" id="ss-url" placeholder="https://example.com">
-          <button onclick="runScreenshot()">Ambil Screenshot</button>
-        </div>
-        <div class="result-box" id="ss-result">Hasil akan muncul di sini...</div>
-      </div>
     </div>
   </div>
 
 <script>
-  /* ===== CONFIG ===== */
-  const BASE_API = "https://api.nexadev.my.id";
-  // Masukin API Key Nexa lu di sini kalau udah dapet yang asli (contoh: "nexa_12345")
-  const NEXA_KEY = ""; 
-  
-  // Token Web Gemini lu taruh di sini biar AI Chat nyala
-  const GEMINI_WEB_TOKEN = "AQ.Ab8RN6KtH9DDjtDVnkcaMfpvJfZfT38SS7H7kXHIOe2BdscyTQ";
-
   /* ===== SCANNER LOGIC ===== */
   const page1 = document.getElementById('page1');
   const page2 = document.getElementById('page2');
@@ -378,16 +338,6 @@
     });
   });
 
-  /* ===== HELPER FETCH (NEXA) ===== */
-  async function fetchNexa(endpoint, params = {}) {
-    let url = new URL(BASE_API + endpoint);
-    if (NEXA_KEY) url.searchParams.append('key', NEXA_KEY);
-    for (const [k, v] of Object.entries(params)) { if (v) url.searchParams.append(k, v); }
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.json();
-  }
-
   function renderResult(containerId, data) {
     const el = document.getElementById(containerId); el.innerHTML = ''; if (!data) { el.textContent = 'Data kosong.'; return; }
     const urlStr = JSON.stringify(data); const imgMatch = urlStr.match(/"([^"]+\.(jpg|jpeg|png|webp|gif))"/i); const vidMatch = urlStr.match(/"([^"]+\.(mp4|webm))"/i);
@@ -396,39 +346,29 @@
     const pre = document.createElement('pre'); pre.textContent = JSON.stringify(data, null, 2); pre.style.fontSize = '11px'; pre.style.marginTop = '10px'; pre.style.background = 'rgba(0,0,0,0.5)'; pre.style.padding = '8px'; pre.style.borderRadius = '6px'; el.appendChild(pre);
   }
 
-  /* ===== TOOLS LOGIC ===== */
+  /* ===== TOOLS LOGIC (PUBLIC API) ===== */
   window.runDownloader = async function() {
     const type = document.getElementById('dl-type').value; const url = document.getElementById('dl-url').value.trim(); const resBox = document.getElementById('dl-result');
     if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL dulu!</span>'; resBox.textContent = 'Memproses...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = '/downloader/snaptik'; if (type === 'instagram') endpoint = '/downloader/instagram'; if (type === 'youtube') endpoint = '/downloader/ytplay';
-    try { const data = await fetchNexa(endpoint, { url: url, q: url }); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
+    if (type === 'tiktok') endpoint = 'https://api.alisttapi.my.id/download/tiktok?url=' + encodeURIComponent(url);
+    else if (type === 'instagram') endpoint = 'https://api.alisttapi.my.id/download/instagram?url=' + encodeURIComponent(url);
+    else if (type === 'youtube') endpoint = 'https://api.alisttapi.my.id/download/ytmp4?url=' + encodeURIComponent(url);
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal memproses (API Publik down). Coba lagi nanti.</span>`; }
   };
 
   window.runStalker = async function() {
     const type = document.getElementById('stalk-type').value; const user = document.getElementById('stalk-user').value.trim(); const resBox = document.getElementById('stalk-result');
     if (!user) return resBox.innerHTML = '<span class="error-text">Masukkan Username!</span>'; resBox.textContent = 'Mencari data...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = '/stalker/tiktokstalker'; if (type === 'instagram') endpoint = '/stalker/instagramstalker'; if (type === 'roblox') endpoint = '/stalker/roblox'; if (type === 'github') endpoint = '/stalker/gitstalker';
-    try { const data = await fetchNexa(endpoint, { username: user, user: user, q: user }); renderResult('stalk-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
+    if (type === 'tiktok') endpoint = 'https://api.alisttapi.my.id/stalker/tiktok?username=' + encodeURIComponent(user);
+    else if (type === 'instagram') endpoint = 'https://api.alisttapi.my.id/stalker/instagram?username=' + encodeURIComponent(user);
+    else if (type === 'roblox') endpoint = 'https://api.alisttapi.my.id/stalker/roblox?username=' + encodeURIComponent(user);
+    else if (type === 'github') endpoint = 'https://api.alisttapi.my.id/stalker/github?username=' + encodeURIComponent(user);
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('stalk-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal mencari data (API Publik down).</span>`; }
   };
 
-  window.runImage = async function() {
-    const type = document.getElementById('img-type').value; const url = document.getElementById('img-url').value.trim(); const resBox = document.getElementById('img-result');
-    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL gambar!</span>'; resBox.textContent = 'Memproses gambar...';
-    let endpoint = '';
-    if (type === 'removebg') endpoint = '/tools/removebg'; if (type === 'upscale') endpoint = '/tools/upscale'; if (type === 'toqr') endpoint = '/tools/toqr';
-    try { const data = await fetchNexa(endpoint, { url: url, image: url, text: url }); renderResult('img-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
-  };
-
-  window.runScreenshot = async function() {
-    const type = document.getElementById('ss-type').value; const url = document.getElementById('ss-url').value.trim(); const resBox = document.getElementById('ss-result');
-    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL web!</span>'; resBox.textContent = 'Mengambil screenshot...';
-    let endpoint = '/tools/' + type;
-    try { const data = await fetchNexa(endpoint, { url: url, q: url }); renderResult('ss-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
-  };
-
-  /* ===== AI CHAT (GEMINI WEB) ===== */
+  /* ===== AI CHAT (PUBLIC API - NO KEY) ===== */
   const chatMessages = document.getElementById('chatMessages');
   const chatEmpty = document.getElementById('chatEmpty');
   const chatInput = document.getElementById('chatInput');
@@ -452,22 +392,16 @@
     addMessage('user', text); chatInput.value = ''; chatInput.style.height = 'auto'; showTyping();
     
     try {
-      // Nembak API Gemini via Web Token (kalo gagal, muncul pesan error)
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_WEB_TOKEN}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
-      });
-      
-      if (!res.ok) throw new Error('API Key tidak valid / Expired');
-      const data = await res.json();
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respon.';
+      // Pollinations AI (Gratis, tanpa API Key)
+      const url = `https://text.pollinations.ai/${encodeURIComponent(text)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Server AI sibuk.');
+      const reply = await res.text();
       
       hideTyping(); addMessage('ai', reply);
     } catch (err) {
       hideTyping(); 
-      addMessage('ai', '⚠️ ' + err.message + '\n\n*(Catatan: Token Gemini Web expired. Lo butuh API Key Nexa asli atau API Key Google Studio yang valid).*');
+      addMessage('ai', '⚠️ AI gagal merespon (Kuota publik habis). Coba lagi nanti.');
     } finally { isWaiting = false; sendBtn.disabled = chatInput.value.trim().length === 0; }
   }
 
