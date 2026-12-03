@@ -338,11 +338,9 @@
 
 <script>
   /* ===== STATE & CONFIG ===== */
-  // GANTI INI KALAU NEXA MINTA API KEY
-  const API_KEY = "KEY_LO_DARI_NEXA"; // <-- Harus lo dapetin dari mereka
-const res = await fetch('https://api.nexadev.my.id/ai/chatgpt?text=Hello+AI&key=' + API_KEY);
-const data = await res.json();
-console.log(data.result);
+  // Masukin API Key hasil dari api.nexadev.my.id di sini
+  const NEXA_KEY = "AQ.Ab8RN6LGaAMjoOu4GAkibNlcTdzXkCaLjNxZbrj6xLRGmNmmpg"; 
+  const BASE_API = "https://api.nexadev.my.id";
 
   const page1 = document.getElementById('page1');
   const page2 = document.getElementById('page2');
@@ -373,7 +371,9 @@ console.log(data.result);
       osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration);
     } catch (err) {}
   }
+  
   function vibratePattern(pat) { try { if (navigator.vibrate) navigator.vibrate(pat); } catch (err) {} }
+  
   function stepProgress() {
     if (!isHolding || isDone) return;
     const elapsed = Date.now() - startTime;
@@ -382,17 +382,20 @@ console.log(data.result);
     if (ratio >= 1) { completeScan(); return; }
     rafId = requestAnimationFrame(stepProgress);
   }
+  
   function onHoldStart() {
     if (isDone || isHolding) return;
     isHolding = true; startTime = Date.now();
     scanner.classList.add('scanning'); progressRing.style.strokeDashoffset = CIRCUMFERENCE;
     playTone(400, 0.1, 'square'); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(stepProgress);
   }
+  
   function onHoldEnd() {
     if (isDone || !isHolding) return;
     isHolding = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; startTime = 0;
     scanner.classList.remove('scanning'); progressRing.style.strokeDashoffset = CIRCUMFERENCE; playTone(200, 0.1, 'sawtooth');
   }
+  
   function completeScan() {
     if (isDone) return;
     isDone = true; isHolding = false; if (rafId) cancelAnimationFrame(rafId); rafId = null;
@@ -401,6 +404,7 @@ console.log(data.result);
     playTone(800, 0.1, 'sine'); setTimeout(() => playTone(1200, 0.3, 'sine'), 100); vibratePattern([100, 50, 100]);
     setTimeout(() => { page1.classList.add('hide-page'); page2.classList.add('show-page'); try { topVid.muted = true; topVid.play().catch(()=>{}); } catch (err) {} }, 600);
   }
+  
   const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
   [scanner, instruction].forEach(el => {
     if (hasTouch) { el.addEventListener('touchstart', onHoldStart, { passive: true }); el.addEventListener('touchend', onHoldEnd, { passive: true }); el.addEventListener('touchcancel', onHoldEnd, { passive: true }); }
@@ -411,14 +415,17 @@ console.log(data.result);
   const page2Wrap = document.getElementById('page2Wrap');
   const loginInputs = document.querySelectorAll('#loginForm input');
   const baseHeight = window.innerHeight;
+  
   function liftForKeyboard() {
     let shift = 145;
     if (window.visualViewport) { const diff = baseHeight - window.visualViewport.height; if (diff > 100) shift = Math.min(Math.max(diff * 0.48, 120), 210); }
     page2Wrap.style.transform = `translateY(-${shift}px)`;
   }
+  
   function resetKeyboardLift() {
     setTimeout(() => { const active = document.activeElement; if (!active || active.tagName !== 'INPUT') page2Wrap.style.transform = 'translateY(0px)'; }, 120);
   }
+  
   loginInputs.forEach(inp => { inp.addEventListener('focus', () => { liftForKeyboard(); setTimeout(liftForKeyboard, 250); }); inp.addEventListener('blur', resetKeyboardLift); });
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', () => { const diff = baseHeight - window.visualViewport.height; const active = document.activeElement; if (diff > 100 || (active && active.tagName === 'INPUT')) liftForKeyboard(); else page2Wrap.style.transform = 'translateY(0px)'; }); }
 
@@ -454,7 +461,6 @@ console.log(data.result);
     if (u === USER && p === PASS) {
       videoHandled = false; successVideo.classList.add("show");
       succVid.currentTime = 0; succVid.play().catch(()=>{});
-      const fallback = () => { setTimeout(() => { if (!videoHandled) goToDashboard(); }, 500); };
       if (succVid.readyState >= 1 && succVid.duration && isFinite(succVid.duration)) { setTimeout(() => { if (!videoHandled) goToDashboard(); }, (succVid.duration * 1000) + 800); }
       else { succVid.addEventListener('loadedmetadata', function once() { succVid.removeEventListener('loadedmetadata', once); setTimeout(() => { if (!videoHandled) goToDashboard(); }, (succVid.duration * 1000) + 800); }); }
     } else {
@@ -475,7 +481,11 @@ console.log(data.result);
   /* ===== HELPER FETCH ===== */
   async function fetchNexa(endpoint, params = {}) {
     let url = new URL(BASE_API + endpoint);
-    if (NEXA_KEY !== "ISI_API_KEY_KALO_ADA") url.searchParams.append('key', NEXA_KEY);
+    
+    // Append API Key
+    if (NEXA_KEY) url.searchParams.append('key', NEXA_KEY);
+    
+    // Append other params
     for (const [k, v] of Object.entries(params)) { if (v) url.searchParams.append(k, v); }
     
     const res = await fetch(url);
@@ -488,7 +498,6 @@ console.log(data.result);
     el.innerHTML = ''; 
     if (!data) { el.textContent = 'Data kosong.'; return; }
 
-    // Kalau ada URL gambar / video, render
     const urlStr = JSON.stringify(data);
     const imgMatch = urlStr.match(/"([^"]+\.(jpg|jpeg|png|webp|gif))"/i);
     const vidMatch = urlStr.match(/"([^"]+\.(mp4|webm))"/i);
@@ -496,7 +505,6 @@ console.log(data.result);
     if (imgMatch) { const img = document.createElement('img'); img.src = imgMatch[1]; el.appendChild(img); }
     else if (vidMatch) { const vid = document.createElement('video'); vid.src = vidMatch[1]; vid.controls = true; el.appendChild(vid); }
 
-    // Raw JSON
     const pre = document.createElement('pre');
     pre.textContent = JSON.stringify(data, null, 2);
     pre.style.fontSize = '11px'; pre.style.marginTop = '10px'; pre.style.background = 'rgba(0,0,0,0.5)'; pre.style.padding = '8px'; pre.style.borderRadius = '6px';
@@ -517,7 +525,6 @@ console.log(data.result);
     if (type === 'youtube') endpoint = '/downloader/ytplay';
 
     try {
-      // Parameter standar biasanya ?url= atau ?q=
       const data = await fetchNexa(endpoint, { url: url, q: url });
       renderResult('dl-result', data);
     } catch (err) {
@@ -634,6 +641,7 @@ console.log(data.result);
     chatInput.value = ''; chatInput.style.height = 'auto';
     showTyping();
     try {
+      // Nembak endpoint AI Nexa
       const data = await fetchNexa('/ai/chatgpt', { text: text });
       const reply = (data && (data.result || data.message)) || 'Maaf, tidak ada respons.';
       hideTyping(); addMessage('ai', reply);
