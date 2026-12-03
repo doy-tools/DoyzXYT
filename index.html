@@ -6,33 +6,15 @@
 <title>Strom Secure Access</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap');
-
   :root {
-    --bg-dark: #050508;
-    --gold: #f59e0b;
-    --gold-light: #fbbf24;
-    --gold-dim: rgba(245, 158, 11, 0.2);
-    --gold-glow: rgba(245, 158, 11, 0.8);
-    --success: #10b981;
-    --success-glow: rgba(16, 185, 129, 0.8);
-    --text-main: #f8fafc;
-    --text-muted: #71717a;
-    --smooth: cubic-bezier(0.25, 1, 0.5, 1);
+    --bg-dark: #050508; --gold: #f59e0b; --gold-light: #fbbf24; --gold-dim: rgba(245,158,11,0.2);
+    --gold-glow: rgba(245,158,11,0.8); --success: #10b981; --success-glow: rgba(16,185,129,0.8);
+    --text-main: #f8fafc; --text-muted: #71717a; --smooth: cubic-bezier(0.25, 1, 0.5, 1);
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  /* ===== HALAMAN 1: SCANNER ===== */
-  #page1 {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    color: var(--text-main); font-family: 'Rajdhani', sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    overflow: hidden; background-color: var(--bg-dark);
-    background-image: linear-gradient(rgba(245,158,11,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.04) 1px, transparent 1px), radial-gradient(circle at 50% 50%, #111 0%, var(--bg-dark) 70%);
-    background-size: 30px 30px, 30px 30px, 100% 100%;
-    padding: 30px 20px; z-index: 20;
-    transition: opacity 0.45s ease, transform 0.45s var(--smooth), visibility 0.45s;
-  }
+  
+  /* SCANNER */
+  #page1 { position: fixed; inset: 0; width: 100%; height: 100%; color: var(--text-main); font-family: 'Rajdhani', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; background-color: var(--bg-dark); background-image: linear-gradient(rgba(245,158,11,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.04) 1px, transparent 1px), radial-gradient(circle at 50% 50%, #111 0%, var(--bg-dark) 70%); background-size: 30px 30px, 30px 30px, 100% 100%; padding: 30px 20px; z-index: 20; transition: opacity 0.45s ease, transform 0.45s var(--smooth), visibility 0.45s; }
   #page1.hide-page { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
   .top-bar { width: 100%; display: flex; justify-content: space-between; z-index: 10; }
   .frame-box { position: relative; padding: 10px 18px; color: var(--gold); font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
@@ -78,7 +60,7 @@
   @keyframes rotate { 100% { transform: rotate(360deg); } }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
 
-  /* ===== HALAMAN 2: LOGIN ===== */
+  /* LOGIN */
   #page2 { position: fixed; inset: 0; width: 100%; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg,#1a1205,#3d2b0a,#2a1d06); padding: 24px; overflow: hidden; font-family: 'Segoe UI',sans-serif; z-index: 10; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
   #page2.show-page { opacity: 1; visibility: visible; }
   #page2 .wrap { display:flex; flex-direction:column; align-items:center; width:100%; max-width:400px; transition: transform 0.32s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
@@ -99,7 +81,7 @@
   #page2 .btn-wa { display:block; text-align:center; margin-top:16px; padding:13px; border-radius:14px; font-size:15px; font-weight:600; text-decoration:none; color:#fff; background: linear-gradient(135deg,#25D366,#128C7E); box-shadow:0 6px 20px rgba(37,211,102,.4); transition:.3s; position:relative; z-index:1; }
   #page2 .btn-wa:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,211,102,.6); }
 
-  /* ===== TOAST & VIDEO ===== */
+  /* TOAST & VIDEO */
   .toast { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(.6); padding:16px 28px; border-radius:50px; background: rgba(255,60,60,.25); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border:1px solid rgba(255,120,120,.6); box-shadow: 0 8px 40px rgba(255,0,0,.4), inset 0 1px 1px rgba(255,255,255,.4); color:#fff; font-size:16px; font-weight:600; text-align:center; letter-spacing:.5px; white-space: nowrap; z-index:9999; opacity:0; pointer-events:none; transition: opacity .25s ease, transform .25s cubic-bezier(.34,1.56,.64,1); }
   .toast.show { opacity:1; transform:translate(-50%,-50%) scale(1); animation: shake .4s ease; }
   @keyframes shake { 0%,100% { transform:translate(-50%,-50%) scale(1) rotate(0deg); } 20% { transform:translate(-52%,-50%) scale(1.05) rotate(-2deg); } 40% { transform:translate(-48%,-50%) scale(1.05) rotate(2deg); } 60% { transform:translate(-52%,-50%) scale(1.02) rotate(-1deg); } 80% { transform:translate(-48%,-50%) scale(1.02) rotate(1deg); } }
@@ -107,12 +89,11 @@
   .success-video.show { display:flex; opacity:1; }
   .success-video video { width:100%; height:100%; object-fit:contain; background:#000; }
 
-  /* ===== DASHBOARD MULTI-TOOLS ===== */
+  /* DASHBOARD */
   #dashboard { position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column; background: linear-gradient(135deg,#1a1205,#3d2b0a,#2a1d06); font-family:'Segoe UI',sans-serif; color:#fff6dc; z-index:30; opacity:0; visibility:hidden; transform: scale(0.98); transition: opacity .6s ease, visibility .6s, transform .6s cubic-bezier(0.22,1,0.36,1); overflow:hidden; }
   #dashboard.show-page { opacity:1; visibility:visible; transform:scale(1); }
   #dashboard::before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 15% 10%, rgba(255,235,160,.14), transparent 40%), radial-gradient(circle at 85% 90%, rgba(255,180,40,.14), transparent 45%); pointer-events:none; z-index:0; }
   #dashboard > * { position:relative; z-index:1; }
-
   .dash-top { display:flex; align-items:center; justify-content:space-between; padding:16px 18px 14px; border-bottom:1px solid rgba(255,215,120,.18); background: rgba(26,18,5,.4); backdrop-filter: blur(12px); flex-shrink:0; }
   .dash-brand { display:flex; align-items:center; gap:10px; }
   .dash-brand .logo { width:38px;height:38px;border-radius:12px; display:flex;align-items:center;justify-content:center; background: linear-gradient(135deg,#ffe08a,#ffb733); color:#2a1d06;font-weight:800;font-size:18px; box-shadow:0 6px 20px rgba(255,190,60,.45); }
@@ -120,38 +101,27 @@
   .dash-brand .brand-text span { color:rgba(255,240,190,.5); font-size:10px; letter-spacing:1.5px; }
   .dash-logout { border:1px solid rgba(255,215,120,.35); background: rgba(255,200,80,.10); color:#ffe9a8; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; transition:.3s; }
   .dash-logout:hover { background: rgba(255,200,80,.22); box-shadow:0 0 18px rgba(255,200,80,.4); }
-
-  /* Nav Tabs */
   .dash-nav { display:flex; gap:6px; padding:10px 16px; overflow-x:auto; flex-shrink:0; border-bottom:1px solid rgba(255,215,120,.1); }
   .dash-nav::-webkit-scrollbar { display:none; }
   .nav-btn { white-space:nowrap; padding:8px 16px; border-radius:12px; border:1px solid transparent; background: rgba(255,200,80,.05); color:rgba(255,240,190,.6); font-size:12px; font-weight:600; cursor:pointer; transition:.25s; }
   .nav-btn.active { background: rgba(255,200,80,.2); border-color:rgba(255,215,120,.5); color:#ffe9a8; box-shadow:0 0 15px rgba(255,200,80,.15); }
   .nav-btn:hover:not(.active) { background: rgba(255,200,80,.1); color:#ffe9a8; }
-
-  /* Content Area */
   .dash-content { flex:1; overflow-y:auto; padding:18px 16px 8px; display:flex; flex-direction:column; }
   .dash-content::-webkit-scrollbar { width:6px; }
   .dash-content::-webkit-scrollbar-thumb { background:rgba(255,215,120,.3); border-radius:3px; }
   .panel-view { display:none; flex-direction:column; height:100%; animation: fadeUp .4s ease; }
   .panel-view.active { display:flex; }
   .panel-desc { font-size:12px; color:rgba(255,240,190,.6); margin-bottom:12px; line-height:1.4; }
-  .panel-desc code { background: rgba(255,255,255,.1); padding:2px 6px; border-radius:4px; font-family:monospace; }
-
-  /* Form UI */
   .tool-form { display:flex; flex-direction:column; gap:10px; background: rgba(255,200,80,.08); border:1px solid rgba(255,215,120,.2); padding:16px; border-radius:16px; backdrop-filter: blur(10px); margin-bottom:16px; flex-shrink:0; }
   .tool-form input, .tool-form select { padding:12px 14px; border-radius:10px; border:1px solid rgba(255,215,120,.3); background: rgba(0,0,0,.2); color:#fff6dc; font-size:13px; outline:none; transition:.2s; }
   .tool-form input:focus, .tool-form select:focus { border-color:rgba(255,225,140,.8); box-shadow:0 0 10px rgba(255,200,80,.2); }
   .tool-form button { padding:12px; border:none; border-radius:10px; background: linear-gradient(135deg,#ffe08a,#ffb733); color:#2a1d06; font-weight:700; cursor:pointer; transition:.2s; }
   .tool-form button:hover { transform:translateY(-1px); box-shadow:0 4px 15px rgba(255,190,60,.4); }
   .tool-form button:disabled { opacity:.5; cursor:not-allowed; transform:none; }
-
-  /* Result Box */
   .result-box { flex:1; background: rgba(0,0,0,.3); border:1px solid rgba(255,215,120,.2); border-radius:12px; padding:12px; overflow-y:auto; font-size:13px; color:#ccc; line-height:1.5; white-space:pre-wrap; word-break:break-all; display:flex; flex-direction:column; gap:10px; }
   .result-box img, .result-box video { width:100%; border-radius:8px; border:1px solid rgba(255,255,255,.1); }
   .result-box a { color:#ffe9a8; text-decoration:underline; }
   .error-text { color:#ff8a8a; }
-
-  /* Chat UI (Sama kayak sebelumnya, dipindah ke sini) */
   .chat-area { display:flex; flex-direction:column; flex:1; }
   .chat-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
   .chat-empty h2 { font-size:20px; color:#ffe9a8; margin-bottom:6px; }
@@ -174,7 +144,6 @@
   .typing span:nth-child(3) { animation-delay:.3s; }
   @keyframes bounce { 0%,60%,100% { transform:translateY(0); opacity:.5; } 30% { transform:translateY(-6px); opacity:1; } }
   @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-
   .chat-input-bar { flex-shrink:0; padding:12px 0 0; background: transparent; border-top:1px solid rgba(255,215,120,.1); margin-top:auto; }
   .input-shell { display:flex; align-items:flex-end; gap:8px; background: rgba(255,220,120,.08); border:1px solid rgba(255,215,120,.3); border-radius:20px; padding:6px 6px 6px 16px; transition:.3s; }
   .input-shell:focus-within { border-color:rgba(255,225,140,.7); background: rgba(255,220,120,.14); }
@@ -185,7 +154,7 @@
 </head>
 <body>
 
-  <!-- HALAMAN 1: SCANNER -->
+  <!-- PAGE 1: SCANNER -->
   <div id="page1">
     <div class="top-bar">
       <div class="frame-box"><svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> SECURE</div>
@@ -211,7 +180,7 @@
     </div>
   </div>
 
-  <!-- HALAMAN 2: LOGIN -->
+  <!-- PAGE 2: LOGIN -->
   <div id="page2">
     <div class="wrap" id="page2Wrap">
       <div class="video-wrap"><video id="topVid" src="https://www.image2url.com/r2/default/videos/1795865341695-d954461d-2eff-46e4-b0dd-5d65283971df.mp4" autoplay muted loop playsinline></video></div>
@@ -232,7 +201,7 @@
     <video id="succVid" src="https://www.image2url.com/r2/default/videos/1795866392724-45af6985-142c-4697-a602-c51ea245b783.mp4" playsinline></video>
   </div>
 
-  <!-- HALAMAN 3: DASHBOARD MULTI-TOOLS -->
+  <!-- PAGE 3: DASHBOARD -->
   <div id="dashboard">
     <div class="dash-top">
       <div class="dash-brand">
@@ -242,7 +211,6 @@
       <button class="dash-logout" id="logoutBtn">Logout</button>
     </div>
 
-    <!-- Navigasi Tab -->
     <div class="dash-nav">
       <button class="nav-btn active" data-target="ai">🤖 AI Chat</button>
       <button class="nav-btn" data-target="download">📥 Downloader</button>
@@ -252,7 +220,7 @@
     </div>
 
     <div class="dash-content">
-      <!-- PANEL: AI CHAT -->
+      <!-- AI CHAT -->
       <div class="panel-view active" id="panel-ai">
         <div class="chat-empty" id="chatEmpty">
           <h2>Halo, ada yang bisa dibantu?</h2>
@@ -266,14 +234,12 @@
         <div class="chat-input-bar">
           <div class="input-shell">
             <textarea id="chatInput" placeholder="Tanya apa saja..." rows="1"></textarea>
-            <button class="send-btn" id="sendBtn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </button>
+            <button class="send-btn" id="sendBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
           </div>
         </div>
       </div>
 
-      <!-- PANEL: DOWNLOADER -->
+      <!-- DOWNLOADER -->
       <div class="panel-view" id="panel-download">
         <div class="panel-desc">Pilih platform, masukkan link, dan klik Download.</div>
         <div class="tool-form">
@@ -288,7 +254,7 @@
         <div class="result-box" id="dl-result">Hasil akan muncul di sini...</div>
       </div>
 
-      <!-- PANEL: STALKER -->
+      <!-- STALKER -->
       <div class="panel-view" id="panel-stalker">
         <div class="panel-desc">Cari info akun sosial media atau game.</div>
         <div class="tool-form">
@@ -304,7 +270,7 @@
         <div class="result-box" id="stalk-result">Hasil akan muncul di sini...</div>
       </div>
 
-      <!-- PANEL: IMAGE TOOLS -->
+      <!-- IMAGE TOOLS -->
       <div class="panel-view" id="panel-image">
         <div class="panel-desc">Hapus background atau naikkan resolusi gambar.</div>
         <div class="tool-form">
@@ -319,7 +285,7 @@
         <div class="result-box" id="img-result">Hasil akan muncul di sini...</div>
       </div>
 
-      <!-- PANEL: SCREENSHOT -->
+      <!-- SCREENSHOT -->
       <div class="panel-view" id="panel-screenshot">
         <div class="panel-desc">Ambil screenshot halaman web.</div>
         <div class="tool-form">
@@ -337,11 +303,15 @@
   </div>
 
 <script>
-  /* ===== STATE & CONFIG ===== */
-  // Masukin API Key hasil dari api.nexadev.my.id di sini
-  const NEXA_KEY = "AQ.Ab8RN6KtH9DDjtDVnkcaMfpvJfZfT38SS7H7kXHIOe2BdscyTQ"; 
+  /* ===== CONFIG ===== */
   const BASE_API = "https://api.nexadev.my.id";
+  // Masukin API Key Nexa lu di sini kalau udah dapet yang asli (contoh: "nexa_12345")
+  const NEXA_KEY = ""; 
+  
+  // Token Web Gemini lu taruh di sini biar AI Chat nyala
+  const GEMINI_WEB_TOKEN = "AQ.Ab8RN6KtH9DDjtDVnkcaMfpvJfZfT38SS7H7kXHIOe2BdscyTQ";
 
+  /* ===== SCANNER LOGIC ===== */
   const page1 = document.getElementById('page1');
   const page2 = document.getElementById('page2');
   const dashboard = document.getElementById('dashboard');
@@ -357,296 +327,147 @@
   const CIRCUMFERENCE = 2 * Math.PI * 140;
   let rafId = null, startTime = 0, isHolding = false, isDone = false, audioCtx = null;
 
-  /* ===== AUDIO & SCANNER LOGIC ===== */
-  function playTone(freq, duration, type) {
-    try {
-      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
-      if (!audioCtx) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
-      const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration);
-    } catch (err) {}
-  }
-  
+  function playTone(freq, duration, type) { try { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (!audioCtx) return; if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{}); const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime); gain.gain.setValueAtTime(0.08, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration); } catch (err) {} }
   function vibratePattern(pat) { try { if (navigator.vibrate) navigator.vibrate(pat); } catch (err) {} }
-  
-  function stepProgress() {
-    if (!isHolding || isDone) return;
-    const elapsed = Date.now() - startTime;
-    const ratio = Math.min(elapsed / HOLD_DURATION, 1);
-    progressRing.style.strokeDashoffset = CIRCUMFERENCE - ratio * CIRCUMFERENCE;
-    if (ratio >= 1) { completeScan(); return; }
-    rafId = requestAnimationFrame(stepProgress);
-  }
-  
-  function onHoldStart() {
-    if (isDone || isHolding) return;
-    isHolding = true; startTime = Date.now();
-    scanner.classList.add('scanning'); progressRing.style.strokeDashoffset = CIRCUMFERENCE;
-    playTone(400, 0.1, 'square'); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(stepProgress);
-  }
-  
-  function onHoldEnd() {
-    if (isDone || !isHolding) return;
-    isHolding = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; startTime = 0;
-    scanner.classList.remove('scanning'); progressRing.style.strokeDashoffset = CIRCUMFERENCE; playTone(200, 0.1, 'sawtooth');
-  }
-  
+  function stepProgress() { if (!isHolding || isDone) return; const elapsed = Date.now() - startTime; const ratio = Math.min(elapsed / HOLD_DURATION, 1); progressRing.style.strokeDashoffset = CIRCUMFERENCE - ratio * CIRCUMFERENCE; if (ratio >= 1) { completeScan(); return; } rafId = requestAnimationFrame(stepProgress); }
+  function onHoldStart() { if (isDone || isHolding) return; isHolding = true; startTime = Date.now(); scanner.classList.add('scanning'); progressRing.style.strokeDashoffset = CIRCUMFERENCE; playTone(400, 0.1, 'square'); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(stepProgress); }
+  function onHoldEnd() { if (isDone || !isHolding) return; isHolding = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; startTime = 0; scanner.classList.remove('scanning'); progressRing.style.strokeDashoffset = CIRCUMFERENCE; playTone(200, 0.1, 'sawtooth'); }
   function completeScan() {
-    if (isDone) return;
-    isDone = true; isHolding = false; if (rafId) cancelAnimationFrame(rafId); rafId = null;
+    if (isDone) return; isDone = true; isHolding = false; if (rafId) cancelAnimationFrame(rafId); rafId = null;
     scanner.classList.remove('scanning'); scanner.classList.add('success'); instruction.classList.add('success-bg');
     btnText.innerText = "Akses diterima!"; holdLabel.innerHTML = "OK!"; greeting.innerText = "SENANG MELIHATMU";
     playTone(800, 0.1, 'sine'); setTimeout(() => playTone(1200, 0.3, 'sine'), 100); vibratePattern([100, 50, 100]);
     setTimeout(() => { page1.classList.add('hide-page'); page2.classList.add('show-page'); try { topVid.muted = true; topVid.play().catch(()=>{}); } catch (err) {} }, 600);
   }
-  
   const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  [scanner, instruction].forEach(el => {
-    if (hasTouch) { el.addEventListener('touchstart', onHoldStart, { passive: true }); el.addEventListener('touchend', onHoldEnd, { passive: true }); el.addEventListener('touchcancel', onHoldEnd, { passive: true }); }
-    else { el.addEventListener('mousedown', onHoldStart); el.addEventListener('mouseup', onHoldEnd); el.addEventListener('mouseleave', onHoldEnd); }
-  });
+  [scanner, instruction].forEach(el => { if (hasTouch) { el.addEventListener('touchstart', onHoldStart, { passive: true }); el.addEventListener('touchend', onHoldEnd, { passive: true }); el.addEventListener('touchcancel', onHoldEnd, { passive: true }); } else { el.addEventListener('mousedown', onHoldStart); el.addEventListener('mouseup', onHoldEnd); el.addEventListener('mouseleave', onHoldEnd); } });
 
   /* ===== ANTI KEYBOARD ===== */
   const page2Wrap = document.getElementById('page2Wrap');
   const loginInputs = document.querySelectorAll('#loginForm input');
   const baseHeight = window.innerHeight;
-  
-  function liftForKeyboard() {
-    let shift = 145;
-    if (window.visualViewport) { const diff = baseHeight - window.visualViewport.height; if (diff > 100) shift = Math.min(Math.max(diff * 0.48, 120), 210); }
-    page2Wrap.style.transform = `translateY(-${shift}px)`;
-  }
-  
-  function resetKeyboardLift() {
-    setTimeout(() => { const active = document.activeElement; if (!active || active.tagName !== 'INPUT') page2Wrap.style.transform = 'translateY(0px)'; }, 120);
-  }
-  
+  function liftForKeyboard() { let shift = 145; if (window.visualViewport) { const diff = baseHeight - window.visualViewport.height; if (diff > 100) shift = Math.min(Math.max(diff * 0.48, 120), 210); } page2Wrap.style.transform = `translateY(-${shift}px)`; }
+  function resetKeyboardLift() { setTimeout(() => { const active = document.activeElement; if (!active || active.tagName !== 'INPUT') page2Wrap.style.transform = 'translateY(0px)'; }, 120); }
   loginInputs.forEach(inp => { inp.addEventListener('focus', () => { liftForKeyboard(); setTimeout(liftForKeyboard, 250); }); inp.addEventListener('blur', resetKeyboardLift); });
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', () => { const diff = baseHeight - window.visualViewport.height; const active = document.activeElement; if (diff > 100 || (active && active.tagName === 'INPUT')) liftForKeyboard(); else page2Wrap.style.transform = 'translateY(0px)'; }); }
 
   /* ===== LOGIN & VIDEO TRANSITION ===== */
   const USER = "DoyzXYT"; const PASS = "0909213.";
-  const toast = document.getElementById("toast");
-  const successVideo = document.getElementById("successVideo");
-  const succVid = document.getElementById("succVid");
+  const toast = document.getElementById("toast"); const successVideo = document.getElementById("successVideo"); const succVid = document.getElementById("succVid");
   let videoHandled = false;
 
-  function goToDashboard() {
-    if (videoHandled) return;
-    videoHandled = true;
-    successVideo.style.opacity = '0';
-    setTimeout(() => {
-      successVideo.classList.remove("show"); successVideo.style.opacity = '';
-      succVid.pause();
-      page2.classList.remove('show-page');
-      dashboard.classList.add('show-page');
-    }, 450);
-  }
-
-  succVid.addEventListener('ended', goToDashboard);
-  succVid.addEventListener('error', () => { setTimeout(goToDashboard, 800); });
+  function goToDashboard() { if (videoHandled) return; videoHandled = true; successVideo.style.opacity = '0'; setTimeout(() => { successVideo.classList.remove("show"); successVideo.style.opacity = ''; succVid.pause(); page2.classList.remove('show-page'); dashboard.classList.add('show-page'); }, 450); }
+  succVid.addEventListener('ended', goToDashboard); succVid.addEventListener('error', () => { setTimeout(goToDashboard, 800); });
 
   document.getElementById("loginForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    if (document.activeElement) document.activeElement.blur();
-    page2Wrap.style.transform = 'translateY(0px)';
-    const u = document.getElementById("username").value.trim();
-    const p = document.getElementById("password").value;
-
+    e.preventDefault(); if (document.activeElement) document.activeElement.blur(); page2Wrap.style.transform = 'translateY(0px)';
+    const u = document.getElementById("username").value.trim(); const p = document.getElementById("password").value;
     if (u === USER && p === PASS) {
-      videoHandled = false; successVideo.classList.add("show");
-      succVid.currentTime = 0; succVid.play().catch(()=>{});
+      videoHandled = false; successVideo.classList.add("show"); succVid.currentTime = 0; succVid.play().catch(()=>{});
       if (succVid.readyState >= 1 && succVid.duration && isFinite(succVid.duration)) { setTimeout(() => { if (!videoHandled) goToDashboard(); }, (succVid.duration * 1000) + 800); }
       else { succVid.addEventListener('loadedmetadata', function once() { succVid.removeEventListener('loadedmetadata', once); setTimeout(() => { if (!videoHandled) goToDashboard(); }, (succVid.duration * 1000) + 800); }); }
-    } else {
-      toast.classList.remove("show"); void toast.offsetWidth; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1000);
-    }
+    } else { toast.classList.remove("show"); void toast.offsetWidth; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1000); }
   });
 
-  /* ===== TAB NAVIGATION ===== */
+  /* ===== NAVIGATION ===== */
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel-view').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('panel-' + btn.dataset.target).classList.add('active');
+      btn.classList.add('active'); document.getElementById('panel-' + btn.dataset.target).classList.add('active');
     });
   });
 
-  /* ===== HELPER FETCH ===== */
+  /* ===== HELPER FETCH (NEXA) ===== */
   async function fetchNexa(endpoint, params = {}) {
     let url = new URL(BASE_API + endpoint);
-    
-    // Append API Key
     if (NEXA_KEY) url.searchParams.append('key', NEXA_KEY);
-    
-    // Append other params
     for (const [k, v] of Object.entries(params)) { if (v) url.searchParams.append(k, v); }
-    
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return await res.json();
   }
 
   function renderResult(containerId, data) {
-    const el = document.getElementById(containerId);
-    el.innerHTML = ''; 
-    if (!data) { el.textContent = 'Data kosong.'; return; }
-
-    const urlStr = JSON.stringify(data);
-    const imgMatch = urlStr.match(/"([^"]+\.(jpg|jpeg|png|webp|gif))"/i);
-    const vidMatch = urlStr.match(/"([^"]+\.(mp4|webm))"/i);
-
+    const el = document.getElementById(containerId); el.innerHTML = ''; if (!data) { el.textContent = 'Data kosong.'; return; }
+    const urlStr = JSON.stringify(data); const imgMatch = urlStr.match(/"([^"]+\.(jpg|jpeg|png|webp|gif))"/i); const vidMatch = urlStr.match(/"([^"]+\.(mp4|webm))"/i);
     if (imgMatch) { const img = document.createElement('img'); img.src = imgMatch[1]; el.appendChild(img); }
     else if (vidMatch) { const vid = document.createElement('video'); vid.src = vidMatch[1]; vid.controls = true; el.appendChild(vid); }
-
-    const pre = document.createElement('pre');
-    pre.textContent = JSON.stringify(data, null, 2);
-    pre.style.fontSize = '11px'; pre.style.marginTop = '10px'; pre.style.background = 'rgba(0,0,0,0.5)'; pre.style.padding = '8px'; pre.style.borderRadius = '6px';
-    el.appendChild(pre);
+    const pre = document.createElement('pre'); pre.textContent = JSON.stringify(data, null, 2); pre.style.fontSize = '11px'; pre.style.marginTop = '10px'; pre.style.background = 'rgba(0,0,0,0.5)'; pre.style.padding = '8px'; pre.style.borderRadius = '6px'; el.appendChild(pre);
   }
 
-  /* ===== TOOL LOGIC: DOWNLOADER ===== */
+  /* ===== TOOLS LOGIC ===== */
   window.runDownloader = async function() {
-    const type = document.getElementById('dl-type').value;
-    const url = document.getElementById('dl-url').value.trim();
-    const resBox = document.getElementById('dl-result');
-    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL dulu!</span>';
-    resBox.textContent = 'Memproses...';
-
+    const type = document.getElementById('dl-type').value; const url = document.getElementById('dl-url').value.trim(); const resBox = document.getElementById('dl-result');
+    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL dulu!</span>'; resBox.textContent = 'Memproses...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = '/downloader/snaptik';
-    if (type === 'instagram') endpoint = '/downloader/instagram';
-    if (type === 'youtube') endpoint = '/downloader/ytplay';
-
-    try {
-      const data = await fetchNexa(endpoint, { url: url, q: url });
-      renderResult('dl-result', data);
-    } catch (err) {
-      resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`;
-    }
+    if (type === 'tiktok') endpoint = '/downloader/snaptik'; if (type === 'instagram') endpoint = '/downloader/instagram'; if (type === 'youtube') endpoint = '/downloader/ytplay';
+    try { const data = await fetchNexa(endpoint, { url: url, q: url }); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
   };
 
-  /* ===== TOOL LOGIC: STALKER ===== */
   window.runStalker = async function() {
-    const type = document.getElementById('stalk-type').value;
-    const user = document.getElementById('stalk-user').value.trim();
-    const resBox = document.getElementById('stalk-result');
-    if (!user) return resBox.innerHTML = '<span class="error-text">Masukkan Username!</span>';
-    resBox.textContent = 'Mencari data...';
-
+    const type = document.getElementById('stalk-type').value; const user = document.getElementById('stalk-user').value.trim(); const resBox = document.getElementById('stalk-result');
+    if (!user) return resBox.innerHTML = '<span class="error-text">Masukkan Username!</span>'; resBox.textContent = 'Mencari data...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = '/stalker/tiktokstalker';
-    if (type === 'instagram') endpoint = '/stalker/instagramstalker';
-    if (type === 'roblox') endpoint = '/stalker/roblox';
-    if (type === 'github') endpoint = '/stalker/gitstalker';
-
-    try {
-      const data = await fetchNexa(endpoint, { username: user, user: user, q: user });
-      renderResult('stalk-result', data);
-    } catch (err) {
-      resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`;
-    }
+    if (type === 'tiktok') endpoint = '/stalker/tiktokstalker'; if (type === 'instagram') endpoint = '/stalker/instagramstalker'; if (type === 'roblox') endpoint = '/stalker/roblox'; if (type === 'github') endpoint = '/stalker/gitstalker';
+    try { const data = await fetchNexa(endpoint, { username: user, user: user, q: user }); renderResult('stalk-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
   };
 
-  /* ===== TOOL LOGIC: IMAGE TOOLS ===== */
   window.runImage = async function() {
-    const type = document.getElementById('img-type').value;
-    const url = document.getElementById('img-url').value.trim();
-    const resBox = document.getElementById('img-result');
-    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL gambar!</span>';
-    resBox.textContent = 'Memproses gambar...';
-
+    const type = document.getElementById('img-type').value; const url = document.getElementById('img-url').value.trim(); const resBox = document.getElementById('img-result');
+    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL gambar!</span>'; resBox.textContent = 'Memproses gambar...';
     let endpoint = '';
-    if (type === 'removebg') endpoint = '/tools/removebg';
-    if (type === 'upscale') endpoint = '/tools/upscale';
-    if (type === 'toqr') endpoint = '/tools/toqr';
-
-    try {
-      const data = await fetchNexa(endpoint, { url: url, image: url, text: url });
-      renderResult('img-result', data);
-    } catch (err) {
-      resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`;
-    }
+    if (type === 'removebg') endpoint = '/tools/removebg'; if (type === 'upscale') endpoint = '/tools/upscale'; if (type === 'toqr') endpoint = '/tools/toqr';
+    try { const data = await fetchNexa(endpoint, { url: url, image: url, text: url }); renderResult('img-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
   };
 
-  /* ===== TOOL LOGIC: SCREENSHOT ===== */
   window.runScreenshot = async function() {
-    const type = document.getElementById('ss-type').value;
-    const url = document.getElementById('ss-url').value.trim();
-    const resBox = document.getElementById('ss-result');
-    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL web!</span>';
-    resBox.textContent = 'Mengambil screenshot...';
-
-    let endpoint = '/tools/' + type; // ss-phone, ss-tablet, ss-desktop
-
-    try {
-      const data = await fetchNexa(endpoint, { url: url, q: url });
-      renderResult('ss-result', data);
-    } catch (err) {
-      resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`;
-    }
+    const type = document.getElementById('ss-type').value; const url = document.getElementById('ss-url').value.trim(); const resBox = document.getElementById('ss-result');
+    if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL web!</span>'; resBox.textContent = 'Mengambil screenshot...';
+    let endpoint = '/tools/' + type;
+    try { const data = await fetchNexa(endpoint, { url: url, q: url }); renderResult('ss-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error: ${err.message}</span>`; }
   };
 
-  /* ===== AI CHAT LOGIC ===== */
+  /* ===== AI CHAT (GEMINI WEB) ===== */
   const chatMessages = document.getElementById('chatMessages');
   const chatEmpty = document.getElementById('chatEmpty');
   const chatInput = document.getElementById('chatInput');
   const sendBtn = document.getElementById('sendBtn');
   let isWaiting = false;
 
-  chatInput.addEventListener('input', () => {
-    chatInput.style.height = 'auto';
-    chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
-    sendBtn.disabled = chatInput.value.trim().length === 0 || isWaiting;
-  });
-  chatInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!sendBtn.disabled) sendMessage(); }
-  });
+  chatInput.addEventListener('input', () => { chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px'; sendBtn.disabled = chatInput.value.trim().length === 0 || isWaiting; });
+  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!sendBtn.disabled) sendMessage(); } });
   sendBtn.addEventListener('click', sendMessage);
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => { chatInput.value = chip.dataset.q; chatInput.dispatchEvent(new Event('input')); sendMessage(); });
-  });
+  document.querySelectorAll('.chip').forEach(chip => { chip.addEventListener('click', () => { chatInput.value = chip.dataset.q; chatInput.dispatchEvent(new Event('input')); sendMessage(); }); });
 
   function scrollToBottom() { document.getElementById('panel-ai').scrollTop = document.getElementById('panel-ai').scrollHeight; }
-
-  function addMessage(role, text) {
-    if (chatEmpty) chatEmpty.style.display = 'none';
-    const wrap = document.createElement('div');
-    wrap.className = 'msg ' + (role === 'user' ? 'user' : 'ai');
-    const avatar = document.createElement('div'); avatar.className = 'msg-avatar'; avatar.textContent = role === 'user' ? 'U' : 'AI';
-    const bubble = document.createElement('div'); bubble.className = 'msg-bubble'; bubble.textContent = text;
-    wrap.appendChild(avatar); wrap.appendChild(bubble);
-    chatMessages.appendChild(wrap); scrollToBottom();
-  }
-
-  function showTyping() {
-    if (chatEmpty) chatEmpty.style.display = 'none';
-    const wrap = document.createElement('div'); wrap.className = 'msg ai'; wrap.id = 'typingMsg';
-    wrap.innerHTML = `<div class="msg-avatar">AI</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
-    chatMessages.appendChild(wrap); scrollToBottom();
-  }
+  function addMessage(role, text) { if (chatEmpty) chatEmpty.style.display = 'none'; const wrap = document.createElement('div'); wrap.className = 'msg ' + (role === 'user' ? 'user' : 'ai'); const avatar = document.createElement('div'); avatar.className = 'msg-avatar'; avatar.textContent = role === 'user' ? 'U' : 'AI'; const bubble = document.createElement('div'); bubble.className = 'msg-bubble'; bubble.textContent = text; wrap.appendChild(avatar); wrap.appendChild(bubble); chatMessages.appendChild(wrap); scrollToBottom(); }
+  function showTyping() { if (chatEmpty) chatEmpty.style.display = 'none'; const wrap = document.createElement('div'); wrap.className = 'msg ai'; wrap.id = 'typingMsg'; wrap.innerHTML = `<div class="msg-avatar">AI</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`; chatMessages.appendChild(wrap); scrollToBottom(); }
   function hideTyping() { const t = document.getElementById('typingMsg'); if (t) t.remove(); }
 
   async function sendMessage() {
     const text = chatInput.value.trim();
     if (!text || isWaiting) return;
     isWaiting = true; sendBtn.disabled = true;
-    addMessage('user', text);
-    chatInput.value = ''; chatInput.style.height = 'auto';
-    showTyping();
+    addMessage('user', text); chatInput.value = ''; chatInput.style.height = 'auto'; showTyping();
+    
     try {
-      // Nembak endpoint AI Nexa
-      const data = await fetchNexa('/ai/chatgpt', { text: text });
-      const reply = (data && (data.result || data.message)) || 'Maaf, tidak ada respons.';
+      // Nembak API Gemini via Web Token (kalo gagal, muncul pesan error)
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_WEB_TOKEN}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
+      });
+      
+      if (!res.ok) throw new Error('API Key tidak valid / Expired');
+      const data = await res.json();
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respon.';
+      
       hideTyping(); addMessage('ai', reply);
     } catch (err) {
-      hideTyping(); addMessage('ai', '⚠️ Gagal: ' + err.message);
+      hideTyping(); 
+      addMessage('ai', '⚠️ ' + err.message + '\n\n*(Catatan: Token Gemini Web expired. Lo butuh API Key Nexa asli atau API Key Google Studio yang valid).*');
     } finally { isWaiting = false; sendBtn.disabled = chatInput.value.trim().length === 0; }
   }
 
