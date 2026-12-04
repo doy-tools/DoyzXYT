@@ -114,7 +114,7 @@
   .tool-form button { padding:12px; border:none; border-radius:10px; background: linear-gradient(135deg,#ffe08a,#ffb733); color:#2a1d06; font-weight:700; cursor:pointer; transition:.2s; }
   .tool-form button:hover { transform:translateY(-1px); box-shadow:0 4px 15px rgba(255,190,60,.4); }
   .tool-form button:disabled { opacity:.5; cursor:not-allowed; transform:none; }
-  .result-box { flex:1; background: rgba(0,0,0,.3); border:1px solid rgba(255,215,120,.2); border-radius:12px; padding:12px; overflow-y:auto; font-size:13px; color:#ccc; line-height:1.5; white-space:pre-wrap; word-break:break-all; display:flex; flex-direction:column; gap:10px; }
+  .result-box { flex:1; background: rgba(0,0,0,.3); border:1px solid rgba(255,215,120,.2); border-radius:12px; padding:12px; overflow-y:auto; font-size:13px; color:#ccc; line-height:1.5; white-space:pre-wrap; word-break:break-all; display:flex; flex-direction:column; gap:10px; min-height: 150px; }
   .result-box img, .result-box video { width:100%; border-radius:8px; border:1px solid rgba(255,255,255,.1); }
   .result-box a { color:#ffe9a8; text-decoration:underline; }
   .error-text { color:#ff8a8a; }
@@ -202,7 +202,7 @@
     <div class="dash-top">
       <div class="dash-brand">
         <div class="logo">S</div>
-        <div class="brand-text"><b>STROM AI</b><span>GEMINI ENGINE</span></div>
+        <div class="brand-text"><b>STROM AI</b><span>NEXA API ENGINE</span></div>
       </div>
       <button class="dash-logout" id="logoutBtn">Logout</button>
     </div>
@@ -210,7 +210,10 @@
     <div class="dash-nav">
       <button class="nav-btn active" data-target="ai">🤖 AI Chat</button>
       <button class="nav-btn" data-target="download">📥 Downloader</button>
-      <button class="nav-btn" data-target="stalker">🕵️ Stalker</button>
+      <button class="nav-btn" data-target="stalk">🕵️ Stalker</button>
+      <button class="nav-btn" data-target="canva">🎨 Brat & Canvas</button>
+      <button class="nav-btn" data-target="prem">🎬 Amazon Prem</button>
+      <button class="nav-btn" data-target="spam">💣 Spam Tools</button>
     </div>
 
     <div class="dash-content">
@@ -220,7 +223,7 @@
           <h2>Halo, ada yang bisa dibantu?</h2>
           <p>Tanya apa aja ke AI.</p>
           <div class="quick-chips">
-            <button class="chip" data-q="Jelaskan tentang AI">✨ Apa itu AI?</button>
+            <button class="chip" data-q="Apa itu Node.js?">✨ Apa itu Node.js?</button>
             <button class="chip" data-q="Buatkan puisi tentang senja">🌅 Puisi senja</button>
           </div>
         </div>
@@ -235,33 +238,68 @@
 
       <!-- DOWNLOADER -->
       <div class="panel-view" id="panel-download">
-        <div class="panel-desc">Pilih platform, masukkan link, dan klik Download.</div>
+        <div class="panel-desc">Download video dari TikTok, IG, dll. (Via Nexa AIO)</div>
         <div class="tool-form">
-          <select id="dl-type">
-            <option value="tiktok">TikTok (snaptik)</option>
-            <option value="instagram">Instagram</option>
-            <option value="youtube">YouTube (ytplay)</option>
-          </select>
-          <input type="url" id="dl-url" placeholder="Paste link di sini...">
+          <input type="url" id="dl-url" placeholder="Paste link (cth: https://vt.tiktok.com/...)">
           <button onclick="runDownloader()">Download</button>
         </div>
         <div class="result-box" id="dl-result">Hasil akan muncul di sini...</div>
       </div>
 
       <!-- STALKER -->
-      <div class="panel-view" id="panel-stalker">
-        <div class="panel-desc">Cari info akun sosial media atau game.</div>
+      <div class="panel-view" id="panel-stalk">
+        <div class="panel-desc">Cek info akun (TikTok / Free Fire).</div>
         <div class="tool-form">
           <select id="stalk-type">
-            <option value="tiktok">TikTok</option>
-            <option value="instagram">Instagram</option>
-            <option value="roblox">Roblox</option>
-            <option value="github">GitHub</option>
+            <option value="tiktok">TikTok Stalker</option>
+            <option value="ff">Free Fire Stalker</option>
           </select>
-          <input type="text" id="stalk-user" placeholder="Masukkan Username / ID...">
+          <input type="text" id="stalk-user" placeholder="Username TikTok / ID Free Fire">
           <button onclick="runStalker()">Cek Akun</button>
         </div>
         <div class="result-box" id="stalk-result">Hasil akan muncul di sini...</div>
+      </div>
+
+      <!-- BRAT & CANVAS -->
+      <div class="panel-view" id="panel-canva">
+        <div class="panel-desc">Buat gambar atau video Brat.</div>
+        <div class="tool-form">
+          <select id="canva-type">
+            <option value="brat">Brat Biasa (Gambar)</option>
+            <option value="bratvid">Brat Video</option>
+          </select>
+          <input type="text" id="canva-text" placeholder="Masukkan teks...">
+          <button onclick="runCanva()">Buat Gambar/Video</button>
+        </div>
+        <div class="result-box" id="canva-result">Hasil akan muncul di sini...</div>
+      </div>
+
+      <!-- AMAZON PREM -->
+      <div class="panel-view" id="panel-prem">
+        <div class="panel-desc">Kirim / Verifikasi Amazon Premium (Butuh API Key).</div>
+        <div class="tool-form">
+          <input type="text" id="prem-key" placeholder="API Key Nexa lu...">
+          <select id="prem-type">
+            <option value="send">Send Premium</option>
+            <option value="verif">Verifikasi Premium</option>
+          </select>
+          <input type="email" id="prem-email" placeholder="Email target">
+          <input type="text" id="prem-link" placeholder="Link verifikasi (khusus verif)">
+          <button onclick="runPrem()">Proses</button>
+        </div>
+        <div class="result-box" id="prem-result">Hasil akan muncul di sini...</div>
+      </div>
+
+      <!-- SPAM TOOLS -->
+      <div class="panel-view" id="panel-spam">
+        <div class="panel-desc">Kirim spam NGL (Masukkan link & pesan).</div>
+        <div class="tool-form">
+          <input type="url" id="spam-url" placeholder="Link NGL (cth: https://ngl.link/username)">
+          <input type="text" id="spam-msg" placeholder="Pesan spam...">
+          <input type="number" id="spam-count" placeholder="Jumlah (cth: 2)" value="2">
+          <button onclick="runSpam()">Mulai Spam</button>
+        </div>
+        <div class="result-box" id="spam-result">Hasil akan muncul di sini...</div>
       </div>
     </div>
   </div>
@@ -270,11 +308,7 @@
   /* =========================================
      CONFIGURATION
      ========================================= */
-  // MASUKIN API KEY GEMINI (AIzaSy...) DARI GOOGLE AI STUDIO DI SINI:
-  const GEMINI_API_KEY = "AIzaSy_GANTI_DENGAN_KEY_ASLI_LU";
-  
-  // Endpoint API Publik buat ngebantu tools (tanpa key)
-  const API_PUBLIC = "https://api.alisttapi.my.id";
+  const NEXA_BASE = "https://api.nexadev.my.id";
 
   /* =========================================
      SCANNER LOGIC
@@ -360,31 +394,54 @@
   }
 
   /* =========================================
-     TOOLS LOGIC (PUBLIC API)
+     TOOLS LOGIC (NEXA API)
      ========================================= */
   window.runDownloader = async function() {
-    const type = document.getElementById('dl-type').value; const url = document.getElementById('dl-url').value.trim(); const resBox = document.getElementById('dl-result');
+    const url = document.getElementById('dl-url').value.trim(); const resBox = document.getElementById('dl-result');
     if (!url) return resBox.innerHTML = '<span class="error-text">Masukkan URL dulu!</span>'; resBox.textContent = 'Memproses...';
-    let endpoint = '';
-    if (type === 'tiktok') endpoint = API_PUBLIC + '/download/tiktok?url=' + encodeURIComponent(url);
-    else if (type === 'instagram') endpoint = API_PUBLIC + '/download/instagram?url=' + encodeURIComponent(url);
-    else if (type === 'youtube') endpoint = API_PUBLIC + '/download/ytmp4?url=' + encodeURIComponent(url);
-    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal memproses (API Publik down).</span>`; }
+    const endpoint = NEXA_BASE + '/api/aio?url=' + encodeURIComponent(url);
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('dl-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error API Nexa.</span>`; }
   };
 
   window.runStalker = async function() {
     const type = document.getElementById('stalk-type').value; const user = document.getElementById('stalk-user').value.trim(); const resBox = document.getElementById('stalk-result');
-    if (!user) return resBox.innerHTML = '<span class="error-text">Masukkan Username!</span>'; resBox.textContent = 'Mencari data...';
+    if (!user) return resBox.innerHTML = '<span class="error-text">Masukkan Username/ID!</span>'; resBox.textContent = 'Mencari data...';
     let endpoint = '';
-    if (type === 'tiktok') endpoint = API_PUBLIC + '/stalker/tiktok?username=' + encodeURIComponent(user);
-    else if (type === 'instagram') endpoint = API_PUBLIC + '/stalker/instagram?username=' + encodeURIComponent(user);
-    else if (type === 'roblox') endpoint = API_PUBLIC + '/stalker/roblox?username=' + encodeURIComponent(user);
-    else if (type === 'github') endpoint = API_PUBLIC + '/stalker/github?username=' + encodeURIComponent(user);
-    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('stalk-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Gagal mencari data (API Publik down).</span>`; }
+    if (type === 'tiktok') endpoint = NEXA_BASE + '/api/tiktokstalker?username=' + encodeURIComponent(user);
+    else if (type === 'ff') endpoint = NEXA_BASE + '/api/ff?id=' + encodeURIComponent(user);
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('stalk-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error API Nexa.</span>`; }
+  };
+
+  window.runCanva = async function() {
+    const type = document.getElementById('canva-type').value; const text = document.getElementById('canva-text').value.trim(); const resBox = document.getElementById('canva-result');
+    if (!text) return resBox.innerHTML = '<span class="error-text">Masukkan teks!</span>'; resBox.textContent = 'Memproses...';
+    let endpoint = '';
+    if (type === 'brat') endpoint = NEXA_BASE + '/api/canvas/brat?text=' + encodeURIComponent(text);
+    else if (type === 'bratvid') endpoint = NEXA_BASE + '/api/bratvid2?text=' + encodeURIComponent(text);
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('canva-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error API Nexa.</span>`; }
+  };
+
+  window.runPrem = async function() {
+    const key = document.getElementById('prem-key').value.trim(); const type = document.getElementById('prem-type').value; const email = document.getElementById('prem-email').value.trim(); const link = document.getElementById('prem-link').value.trim(); const resBox = document.getElementById('prem-result');
+    if (!key || !email) return resBox.innerHTML = '<span class="error-text">Key & Email wajib diisi!</span>'; resBox.textContent = 'Memproses...';
+    
+    let endpoint = '';
+    if (type === 'send') endpoint = NEXA_BASE + `/am/send/?key=${key}&email=${encodeURIComponent(email)}`;
+    else if (type === 'verif') endpoint = NEXA_BASE + `/am/verif/?key=${key}&email=${encodeURIComponent(email)}&link=${encodeURIComponent(link)}`;
+    
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('prem-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error API Nexa.</span>`; }
+  };
+
+  window.runSpam = async function() {
+    const url = document.getElementById('spam-url').value.trim(); const msg = document.getElementById('spam-msg').value.trim(); const count = document.getElementById('spam-count').value; const resBox = document.getElementById('spam-result');
+    if (!url || !msg) return resBox.innerHTML = '<span class="error-text">Link & pesan wajib diisi!</span>'; resBox.textContent = 'Mengirim...';
+    
+    const endpoint = NEXA_BASE + `/tools/nglspam/?url=${encodeURIComponent(url)}&pesan=${encodeURIComponent(msg)}&jumlah=${count}`;
+    try { const res = await fetch(endpoint); const data = await res.json(); renderResult('spam-result', data); } catch (err) { resBox.innerHTML = `<span class="error-text">Error API Nexa.</span>`; }
   };
 
   /* =========================================
-     AI CHAT (GEMINI API)
+     AI CHAT (NEXA - DEEPSEEK)
      ========================================= */
   const chatMessages = document.getElementById('chatMessages');
   const chatEmpty = document.getElementById('chatEmpty');
@@ -409,22 +466,17 @@
     addMessage('user', text); chatInput.value = ''; chatInput.style.height = 'auto'; showTyping();
     
     try {
-      // Nembak API Gemini (butuh key AIzaSy yang valid)
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
-      });
-      
-      if (!res.ok) throw new Error('API Key salah atau Expired.');
+      // Nembak endpoint /ai/deepsek
+      const url = NEXA_BASE + '/ai/deepsek?text=' + encodeURIComponent(text);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respon.';
+      const reply = data.result || data.response || data.message || 'Maaf, tidak ada respon dari server.';
       
       hideTyping(); addMessage('ai', reply);
     } catch (err) {
       hideTyping(); 
-      addMessage('ai', '⚠️ Gagal: ' + err.message + '\n\nPastikan lu udah masukin API Key AIzaSy... dari Google AI Studio di baris paling atas script.');
+      addMessage('ai', '⚠️ Gagal: ' + err.message + '\n\n(Catatan: Jika error "Parameter key wajib", berarti endpoint ini butuh ?key=xxxx di URL-nya).');
     } finally { isWaiting = false; sendBtn.disabled = chatInput.value.trim().length === 0; }
   }
 
